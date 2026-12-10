@@ -12,9 +12,12 @@
 .containerHeader {
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1250px;
     height: 83px;
-    //background-color: bisque;
+    padding: 0 20px;
+    gap: 30px;
 }
 
 .containerBox {

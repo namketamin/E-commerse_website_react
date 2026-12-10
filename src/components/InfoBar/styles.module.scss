@@ -1,0 +1,42 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+    @include flex_box_custom(space-between, center, 20px);
+
+    width: 95%;
+    max-width: 1230px;
+    min-height: 144px;
+    background-color: #333;
+    padding: 10px 35px;
+    margin: -75px auto 0;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.item {
+    @include flex_box_custom(center, center, 15px);
+    flex: 1;
+
+    img {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.title {
+    font-size: 16px;
+    color: $white_color;
+}
+
+.description {
+    font-size: 14px;
+    color: #ccc;
+}

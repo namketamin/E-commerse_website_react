@@ -9,7 +9,8 @@ function Banner() {
             <div className={content}>
                 <h1 className={title}>XStore Marseille04 Demo</h1>
                 <div className="des">
-                    Make your celebrations even more special.
+                    Make yours celebrations even more special this years with
+                    beautiful.
                 </div>
                 <Button content={"Go to shop"}></Button>
             </div>

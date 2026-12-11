@@ -1,8 +1,10 @@
 .wrapLayout {
     display: flex;
     justify-content: center;
+    width: 100%;
 }
+
 .container {
-    width: 1250px;
-    height: 100vh;
+    width: 95%;
+    max-width: 1230px;
 }

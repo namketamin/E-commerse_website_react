@@ -1,0 +1,21 @@
+@import "@styles/mixin.module.scss";
+
+.container {
+    @include flex_box_custom(center, center, 20px);
+
+    flex-direction: column;
+
+    background-image: url("https://xstore.b-cdn.net/elementor2/marseille04/wp-content/uploads/sites/2/2022/12/photo-of-man-wearing-white-hoodie-5474310.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 370px;
+
+    h2 {
+        font-size: 26px;
+        font-weight: 400;
+        text-align: center;
+    }
+}

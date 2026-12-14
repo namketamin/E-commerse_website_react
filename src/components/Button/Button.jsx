@@ -1,7 +1,13 @@
 import styles from "./styles.module.scss";
-function Button({ content }) {
-    const { btn } = styles;
-    return <button className={btn}>{content}</button>;
+
+function Button({ content, isPrimary = true }) {
+    const { btn, btnSecondary } = styles;
+
+    return (
+        <button className={`${btn} ${isPrimary ? "" : btnSecondary}`}>
+            {content}
+        </button>
+    );
 }
 
 export default Button;

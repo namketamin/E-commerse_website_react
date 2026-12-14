@@ -1,0 +1,44 @@
+@import "@styles/mixin.module.scss";
+
+.container {
+    padding: 25px 30px;
+    color: #333;
+}
+
+.title {
+    text-align: center;
+    font-size: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e1e1e1;
+}
+
+.rememberMe {
+    @include flex_box_custom(flex-start, center, 10px);
+    font-size: 14px;
+    margin: 25px 0;
+    cursor: pointer;
+
+    input {
+        cursor: pointer;
+    }
+}
+
+.boxButton {
+    width: 100%;
+
+    button {
+        width: 100%;
+    }
+}
+
+.lostPassword {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}

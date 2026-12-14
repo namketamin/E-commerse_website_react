@@ -5,8 +5,10 @@ import styles from "./styles.module.scss";
 import InfoBar from "@components/InfoBar/InfoBar";
 import SectionTitle from "@components/SectionTitle/SectionTitle";
 import BestProducts from "@components/BestProducts/BestProducts";
+import SaleHomepage from "@components/SaleHomepage/SaleHomepage";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/apis/productsService";
+import Footer from "@components/Footer/Footer";
 
 function HomePage() {
     const { containerHeader } = styles;
@@ -35,6 +37,8 @@ function HomePage() {
                 <InfoBar />
 
                 <BestProducts products={listProducts} />
+                <SaleHomepage />
+                <Footer />
             </div>
         </div>
     );

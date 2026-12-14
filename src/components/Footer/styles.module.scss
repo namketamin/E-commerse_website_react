@@ -1,0 +1,62 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+    @include flex_box_custom(center, center, 45px);
+
+    flex-direction: column;
+    width: 100%;
+    background-color: #333333;
+    color: $white_color;
+    padding: 60px 20px 80px;
+    text-align: center;
+}
+
+.logo {
+    text-align: center;
+}
+
+.logoTitle {
+    font-size: 36px;
+    font-weight: 400;
+}
+
+.logoDes {
+    font-size: 14px;
+}
+
+.menu {
+    @include flex_box_custom(center, center, 45px);
+
+    flex-wrap: wrap;
+
+    a {
+        color: $white_color;
+        text-decoration: none;
+        font-size: 16px;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+            opacity: 0.6;
+        }
+    }
+}
+
+.payment {
+    @include flex_box_custom(center, center, 20px);
+
+    flex-direction: column;
+    font-size: 16px;
+}
+
+.paymentImg {
+    width: 280px;
+    max-width: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.copyright {
+    font-size: 16px;
+    line-height: 1.6;
+}

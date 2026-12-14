@@ -1,0 +1,38 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+    display: grid;
+    grid-template-columns: 37fr 26fr 37fr;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    margin: 80px 0;
+}
+
+.image {
+    width: 100%;
+    aspect-ratio: 10 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.content {
+    @include flex_box_custom(center, center, 25px);
+    flex-direction: column;
+    text-align: center;
+    padding: 0 60px; // Trước đó là 30px
+}
+
+.title {
+    font-size: 36px;
+    font-weight: 400;
+    color: $primary_color;
+}
+
+.des {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+    max-width: 300px;
+}

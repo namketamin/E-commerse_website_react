@@ -3,7 +3,6 @@ import SectionTitle from "@components/SectionTitle/SectionTitle";
 import ProductList from "@components/ProductList/ProductList";
 import PromotionBanner from "@components/PromotionBanner/PromotionBanner";
 
-import { dataProducts } from "./constant";
 import styles from "./styles.module.scss";
 
 function BestProducts({ products = [] }) {

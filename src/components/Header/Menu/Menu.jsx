@@ -1,7 +1,13 @@
 import styles from "../styles.module.scss";
-function Menu({ content, href }) {
+
+function Menu({ content, href, onClick }) {
     const { menu } = styles;
-    return <div className={menu}>{content}</div>;
+
+    return (
+        <div className={menu} onClick={onClick}>
+            {content}
+        </div>
+    );
 }
 
 export default Menu;

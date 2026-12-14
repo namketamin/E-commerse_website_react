@@ -26,6 +26,9 @@
 
 .containerBoxIcon {
     @include flex_box_custom(center, center, 10px);
+    img {
+        cursor: pointer;
+    }
 }
 
 .containerMenu {
@@ -38,6 +41,11 @@
     background-color: $primary_color;
     width: 26px;
     height: 26px;
+    cursor: pointer;
+}
+
+.menu {
+    cursor: pointer;
 }
 
 .menu::after {

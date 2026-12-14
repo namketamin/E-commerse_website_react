@@ -6,6 +6,8 @@ import Logo from "@icons/images/Logo-retina.png";
 import reLoadIcon from "@icons/svgs/reLoadIcon.svg";
 import heartIcon from "@icons/svgs/heartIcon.svg";
 import cartIcon from "@icons/svgs/cartIcon.svg";
+import { useContext } from "react";
+import { SideBarContext } from "@/contexts/SideBarProvider";
 
 function MyHeader() {
     const {
@@ -15,6 +17,14 @@ function MyHeader() {
         containerBox,
         container,
     } = styles;
+
+    const { setIsOpen, setType } = useContext(SideBarContext);
+
+    const handleOpenSideBar = (type) => {
+        setIsOpen(true);
+        setType(type);
+    };
+
     return (
         <div className={container}>
             <div className={containerHeader}>
@@ -49,33 +59,41 @@ function MyHeader() {
                 </div>
                 <div className={containerBox}>
                     <div className={containerMenu}>
-                        {dataMenu.slice(3, dataMenu.length).map((item) => {
+                        {dataMenu.slice(3).map((item) => {
                             return (
                                 <Menu
+                                    key={item.content}
                                     content={item.content}
                                     href={item.href}
-                                ></Menu>
+                                    onClick={
+                                        item.content === "Sign in"
+                                            ? () => handleOpenSideBar("login")
+                                            : undefined
+                                    }
+                                />
                             );
                         })}
                     </div>
                     <div className={containerBoxIcon}>
                         <img
-                            width={26}
-                            height={26}
                             src={reLoadIcon}
-                            alt="reLoadIcon"
-                        />
-                        <img
                             width={26}
                             height={26}
+                            onClick={() => handleOpenSideBar("compare")}
+                        />
+
+                        <img
                             src={heartIcon}
-                            alt="heartIcon"
-                        />
-                        <img
                             width={26}
                             height={26}
+                            onClick={() => handleOpenSideBar("wishlist")}
+                        />
+
+                        <img
                             src={cartIcon}
-                            alt="cartIcon"
+                            width={26}
+                            height={26}
+                            onClick={() => handleOpenSideBar("cart")}
                         />
                     </div>
                 </div>

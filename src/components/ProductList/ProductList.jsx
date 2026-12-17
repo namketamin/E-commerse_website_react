@@ -13,6 +13,7 @@ function ProductList({ products, children }) {
                     prevSrc={product.images[1]}
                     name={product.name}
                     price={product.price}
+                    details={product}
                 />
             ))}
         </div>

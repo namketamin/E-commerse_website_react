@@ -1,12 +1,12 @@
 import styles from "./styles.module.scss";
+import { useContext } from "react";
+import { SideBarContext } from "@/contexts/SideBarProvider";
 
-import cartIcon from "@icons/svgs/cartIcon.svg";
-import heartIcon from "@icons/svgs/heartIcon.svg";
-import reloadIcon from "@icons/svgs/reloadIcon.svg";
-import eyeIcon from "@icons/svgs/eyeIcon.svg";
+import { LiaShoppingBagSolid, LiaEyeSolid } from "react-icons/lia";
+import { CiHeart } from "react-icons/ci";
+import { TfiReload } from "react-icons/tfi";
 
-function ProductCard({ src, prevSrc, name, price }) {
-    console.log({ src, prevSrc, name, price });
+function ProductCard({ src, prevSrc, name, price, details }) {
     const {
         container,
         boxImg,
@@ -16,6 +16,14 @@ function ProductCard({ src, prevSrc, name, price }) {
         title,
         priceCl,
     } = styles;
+
+    const { setIsOpen, setType, setDetailProduct } = useContext(SideBarContext);
+
+    const handleShowDetailProductSideBar = () => {
+        setDetailProduct(details);
+        setType("detail");
+        setIsOpen(true);
+    };
 
     return (
         <div className={container}>
@@ -30,19 +38,22 @@ function ProductCard({ src, prevSrc, name, price }) {
 
                 <div className={showFncWhenHover}>
                     <div className={boxIcon}>
-                        <img src={cartIcon} alt="" />
+                        <LiaShoppingBagSolid size={20} />
                     </div>
 
                     <div className={boxIcon}>
-                        <img src={heartIcon} alt="" />
+                        <CiHeart size={25} />
                     </div>
 
                     <div className={boxIcon}>
-                        <img src={reloadIcon} alt="" />
+                        <TfiReload size={20} />
                     </div>
 
-                    <div className={boxIcon}>
-                        <img src={eyeIcon} alt="" />
+                    <div
+                        className={boxIcon}
+                        onClick={handleShowDetailProductSideBar}
+                    >
+                        <LiaEyeSolid size={23} />
                     </div>
                 </div>
             </div>

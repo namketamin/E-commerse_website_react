@@ -68,3 +68,28 @@
     opacity: 1;
     transform: scale(1);
 }
+
+.boxCart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    .quantity {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+
+        min-width: 16px;
+        height: 16px;
+        border-radius: 50%;
+
+        background-color: #333;
+        color: #fff;
+        font-size: 10px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}

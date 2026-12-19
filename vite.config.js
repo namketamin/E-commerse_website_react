@@ -12,6 +12,7 @@ export default defineConfig({
             "@icons": path.resolve(__dirname, "src/assets/icons"),
             "@styles": path.resolve(__dirname, "src/assets/styles"),
             "@pages": path.resolve(__dirname, "./src/pages"),
+            "@contexts": path.resolve(__dirname, "src/contexts"),
         },
     },
 });

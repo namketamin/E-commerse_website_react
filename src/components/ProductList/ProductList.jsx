@@ -1,7 +1,7 @@
 import styles from "./styles.module.scss";
 import ProductCard from "@components/ProductCard/ProductCard";
 
-function ProductList({ products, children }) {
+function ProductList({ products, children, isHomepage = true }) {
     return (
         <div className={styles.container}>
             {children}
@@ -14,6 +14,7 @@ function ProductList({ products, children }) {
                     name={product.name}
                     price={product.price}
                     details={product}
+                    isHomepage={isHomepage}
                 />
             ))}
         </div>

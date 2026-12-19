@@ -31,6 +31,12 @@ export const SidebarProvider = ({ children }) => {
         }
     };
 
+    useEffect(() => {
+        if (userId) {
+            handleGetListProductsCart(userId, "cart");
+        }
+    }, [userId]);
+
     const value = {
         isOpen,
         setIsOpen,

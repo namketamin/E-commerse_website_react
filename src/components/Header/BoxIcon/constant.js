@@ -6,7 +6,7 @@ const dataBoxIcon = [
 
 const dataMenu = [
     { content: "Elements", href: "#" },
-    { content: "Our Shop", href: "#" },
+    { content: "Our Shop", href: "/shop" },
     { content: "About us", href: "#" },
     { content: "Contacts", href: "#" },
     { content: "Search", href: "#" },

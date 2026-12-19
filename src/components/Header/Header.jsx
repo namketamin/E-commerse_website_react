@@ -18,14 +18,31 @@ function MyHeader() {
         containerHeader,
         containerBox,
         container,
+        boxCart,
+        quantity,
     } = styles;
 
-    const { setIsOpen, setType } = useContext(SideBarContext);
+    const {
+        setIsOpen,
+        setType,
+        listProductCart,
+        userId,
+        handleGetListProductsCart,
+    } = useContext(SideBarContext);
 
     const handleOpenSideBar = (type) => {
         setIsOpen(true);
         setType(type);
     };
+
+    const handleOpenCartSideBar = () => {
+        handleGetListProductsCart(userId, "cart");
+        handleOpenSideBar("cart");
+    };
+
+    const totalItemCart = listProductCart.reduce((acc, item) => {
+        return acc + Number(item.quantity);
+    }, 0);
 
     return (
         <div className={container}>
@@ -93,10 +110,14 @@ function MyHeader() {
                             onClick={() => handleOpenSideBar("wishlist")}
                         />
 
-                        <BsCart3
-                            size={20}
-                            onClick={() => handleOpenSideBar("cart")}
-                        />
+                        <div
+                            className={boxCart}
+                            onClick={handleOpenCartSideBar}
+                        >
+                            <BsCart3 size={20} />
+
+                            <div className={quantity}>{totalItemCart}</div>
+                        </div>
                     </div>
                 </div>
             </div>

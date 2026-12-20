@@ -4,6 +4,9 @@ import { SideBarContext } from "@/contexts/SideBarProvider";
 import Button from "@components/Button/Button";
 import cls from "classnames";
 
+// MỚI 1: Import useNavigate
+import { useNavigate } from "react-router-dom";
+
 import { LiaShoppingBagSolid, LiaEyeSolid } from "react-icons/lia";
 import { CiHeart } from "react-icons/ci";
 import { TfiReload } from "react-icons/tfi";
@@ -39,16 +42,22 @@ function ProductCard({
     } = styles;
 
     const [sizeChoose, setSizeChoose] = useState("");
-
-    // MỚI 2: State loading và lấy userId
     const [isLoading, setIsLoading] = useState(false);
+
     const userId = Cookies.get("userId");
 
-    // MỚI 3: Lấy thêm hàm cập nhật giỏ hàng
+    // MỚI 2: Khởi tạo navigate
+    const navigate = useNavigate();
+
     const { setIsOpen, setType, setDetailProduct, handleGetListProductsCart } =
         useContext(SideBarContext);
 
     const { toast } = useContext(ToastContext);
+
+    // MỚI 3: Chuyển sang trang chi tiết
+    const handleNavigateToDetail = () => {
+        navigate(`/product/${details._id}`);
+    };
 
     const handleShowDetailProductSideBar = () => {
         setDetailProduct(details);
@@ -64,7 +73,6 @@ function ProductCard({
         setSizeChoose("");
     };
 
-    // MỚI 4: Hàm xử lý Add to Cart
     const handleAddToCart = async () => {
         if (isLoading) return;
 
@@ -108,7 +116,8 @@ function ProductCard({
 
     return (
         <div className={container}>
-            <div className={boxImg}>
+            {/* MỚI 4: Click ảnh để chuyển trang */}
+            <div className={boxImg} onClick={handleNavigateToDetail}>
                 <img src={src} alt={name} />
 
                 <img
@@ -117,7 +126,11 @@ function ProductCard({
                     className={showImgWhenHover}
                 />
 
-                <div className={showFncWhenHover}>
+                {/* MỚI 5: Ngăn sự kiện click lan lên boxImg */}
+                <div
+                    className={showFncWhenHover}
+                    onClick={(e) => e.stopPropagation()}
+                >
                     <div className={boxIcon}>
                         <LiaShoppingBagSolid size={20} />
                     </div>
@@ -161,10 +174,12 @@ function ProductCard({
                 </div>
             )}
 
+            {/* MỚI 6: Click tên để chuyển trang */}
             <div
                 className={cls(title, {
                     [textCenter]: !isHomepage,
                 })}
+                onClick={handleNavigateToDetail}
             >
                 {name}
             </div>
@@ -179,7 +194,6 @@ function ProductCard({
                 ${price}
             </div>
 
-            {/* MỚI 5: Gắn sự kiện vào Button */}
             {!isHomepage && (
                 <div className={boxBtn}>
                     <Button

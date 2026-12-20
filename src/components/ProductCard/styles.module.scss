@@ -8,6 +8,7 @@
 .boxImg {
     position: relative;
     overflow: hidden;
+    cursor: pointer;
 
     > img {
         width: 100%;
@@ -68,6 +69,7 @@
 .title {
     font-size: 16px;
     margin-top: 8px;
+    cursor: pointer;
 }
 
 .priceCl {

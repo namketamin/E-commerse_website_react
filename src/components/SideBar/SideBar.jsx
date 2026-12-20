@@ -55,7 +55,9 @@ function SideBar() {
                     </div>
                 )}
 
-                {handleRenderContent()}
+                <div className={styles.sideBarContent}>
+                    {handleRenderContent()}
+                </div>
             </div>
         </div>
     );
